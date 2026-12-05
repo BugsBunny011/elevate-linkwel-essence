@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           renewal_contact: string | null
           start_date: string | null
         }
+        ComputedFields: never
         Insert: {
           amc_type?: Database["public"]["Enums"]["amc_type"]
           contract_number?: string | null
@@ -64,6 +65,7 @@ export type Database = {
           notes: string | null
           status: Database["public"]["Enums"]["checklist_status"]
         }
+        ComputedFields: never
         Insert: {
           audit_zone_id: string
           created_at?: string
@@ -100,9 +102,10 @@ export type Database = {
           id: string
           lift_id: string
           maintenance_completed: boolean
-          voltage_readings: Json
+          voltage_readings: NonNullable<Json>
           zone: Database["public"]["Enums"]["audit_zone_name"]
         }
+        ComputedFields: never
         Insert: {
           audit_date?: string
           audited_by?: string | null
@@ -112,7 +115,7 @@ export type Database = {
           id?: string
           lift_id: string
           maintenance_completed?: boolean
-          voltage_readings?: Json
+          voltage_readings?: NonNullable<Json>
           zone: Database["public"]["Enums"]["audit_zone_name"]
         }
         Update: {
@@ -124,7 +127,7 @@ export type Database = {
           id?: string
           lift_id?: string
           maintenance_completed?: boolean
-          voltage_readings?: Json
+          voltage_readings?: NonNullable<Json>
           zone?: Database["public"]["Enums"]["audit_zone_name"]
         }
         Relationships: [
@@ -189,6 +192,7 @@ export type Database = {
           status: Database["public"]["Enums"]["lift_status"]
           winding_unit_type: string | null
         }
+        ComputedFields: never
         Insert: {
           amp?: string | null
           building_type?: string | null
@@ -305,7 +309,7 @@ export type Database = {
         Row: {
           action_taken: string | null
           breakdown_notes: string | null
-          checklist: Json
+          checklist: NonNullable<Json>
           complaint_number: string | null
           created_at: string
           customer_remarks: string | null
@@ -323,10 +327,11 @@ export type Database = {
           visit_date: string
           visit_type: Database["public"]["Enums"]["visit_type"]
         }
+        ComputedFields: never
         Insert: {
           action_taken?: string | null
           breakdown_notes?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           complaint_number?: string | null
           created_at?: string
           customer_remarks?: string | null
@@ -347,7 +352,7 @@ export type Database = {
         Update: {
           action_taken?: string | null
           breakdown_notes?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           complaint_number?: string | null
           created_at?: string
           customer_remarks?: string | null
@@ -382,6 +387,7 @@ export type Database = {
           id: string
           site_id: string
         }
+        ComputedFields: never
         Insert: {
           client_email: string
           created_at?: string
@@ -416,6 +422,7 @@ export type Database = {
           work_stage: string
           work_status: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -447,6 +454,7 @@ export type Database = {
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -468,6 +476,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -554,7 +563,7 @@ export type Database = {
         Returns: {
           action_taken: string | null
           breakdown_notes: string | null
-          checklist: Json
+          checklist: NonNullable<Json>
           complaint_number: string | null
           created_at: string
           customer_remarks: string | null
